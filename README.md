@@ -116,8 +116,8 @@ All screenshots are in the `screenshots/` folder:
 - `screenshots/invalid-input.png` - invalid input is rejected
 - `screenshots/flowchart.png` - main program flow
 
-![Ranking](screenshots/ranking.png)
-![Flowchart](screenshots/flowchart.png)
+![Ranking](ranking.png)
+![Flowchart](flowchart.png)
 
 ## Notes about the data
 

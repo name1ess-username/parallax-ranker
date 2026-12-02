@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax Exoplanet Ranker</title>
+<style>
+  /* page background: dark space gradient */
+  body { margin: 0; padding: 40px 16px; font-family: Arial, sans-serif; color: #e8ecff;
+         background: linear-gradient(160deg, #050816, #0b1b4a); min-height: 100vh; }
+
+  /* tiny stars: little white dots repeated over the whole page */
+  body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+                 opacity: 0.7; background-size: 220px 180px;
+                 background-image: radial-gradient(2px 2px at 20px 30px, white, transparent),
+                                   radial-gradient(1px 1px at 90px 70px, white, transparent),
+                                   radial-gradient(2px 2px at 160px 120px, #9ad6ff, transparent),
+                                   radial-gradient(1px 1px at 40px 150px, white, transparent); }
+
+  .wrap  { max-width: 950px; margin: 0 auto; }
+  h1     { margin: 0; font-size: 2.4em; color: white; text-shadow: 0 0 18px #4ecdc4; }
+  .sub   { color: #9aa7d8; margin: 8px 0 22px 0; }
+
+  /* the "top pick" box */
+  .pick  { background: rgba(255, 255, 255, 0.07); border: 1px solid #c9a227;
+           border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; font-size: 1.15em; }
+
+  /* the table */
+  .scroll { overflow-x: auto; }
+  table  { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.05);
+           border-radius: 14px; overflow: hidden; }
+  th     { text-align: left; padding: 12px; background: rgba(255, 255, 255, 0.1); color: #c9a227; }
+  td     { padding: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  tr:hover td { background: rgba(255, 255, 255, 0.06); }
+
+  /* the score bar */
+  .bar   { background: #1a2552; border-radius: 8px; height: 12px; min-width: 140px; }
+  .fill  { height: 12px; border-radius: 8px; }
+
+  /* the tier badge */
+  .badge { padding: 3px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; white-space: nowrap; }
+
+  /* one colour per tier (the row gets the class main / side / npc) */
+  .main .fill { background: #c9a227; }   .main .badge { background: #c9a227; color: #111111; }
+  .side .fill { background: #4ecdc4; }   .side .badge { background: #4ecdc4; color: #06221f; }
+  .npc  .fill { background: #5a6aa0; }   .npc  .badge { background: #3a4670; color: #cdd6ff; }
+
+  /* habitable verdict colours */
+  .hab    { font-weight: bold; font-size: 0.85em; }
+  .yes    { color: #6be585; }
+  .maybe  { color: #ffd166; }
+  .no     { color: #ff8a8a; }
+  .why    { color: #8d99c9; font-size: 0.78em; margin-top: 3px; }
+
+  .foot  { color: #7c88b8; font-size: 0.85em; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class='wrap'>
+<h1>&#127757; Parallax Exoplanet Ranker</h1>
+<p class='sub'>Earth is the benchmark. Who is the best new home?<br>
+Score = 50% radius + 50% temperature, both compared with Earth.<br>
+Habitable? YES = rocky size (0.5 to 1.75 Earth radii) + liquid-water temperature (0 to 100&deg;C).<br>
+MAYBE = rocky but cold (down to -50&deg;C): an atmosphere could warm it. Anything else = NO.</p>
+<div class='pick'>&#11088; Best candidate: <b>TRAPPIST-1 d</b> (score 88.5, habitable: YES)</div>
+<div class='scroll'>
+<table>
+<tr><th>#</th><th>Planet</th><th>Earth-likeness</th><th>Score</th><th>Tier</th><th>Habitable?</th><th>Radius</th><th>Temp (&deg;C)</th></tr>
+<tr class='main'><td>1</td><td><b>TRAPPIST-1 d</b></td><td><div class='bar'><div class='fill' style='width:88.5%'></div></div></td><td>88.5</td><td><span class='badge'>MAIN CHARACTER</span></td><td><span class='hab yes'>YES</span><div class='why'>rocky size and a liquid-water temperature</div></td><td>0.79</td><td>13</td></tr>
+<tr class='main'><td>2</td><td><b>TOI-700 d</b></td><td><div class='bar'><div class='fill' style='width:82.9%'></div></div></td><td>82.9</td><td><span class='badge'>MAIN CHARACTER</span></td><td><span class='hab maybe'>MAYBE</span><div class='why'>rocky but cold, an atmosphere could warm it up</div></td><td>1.14</td><td>-5.15</td></tr>
+<tr class='side'><td>3</td><td><b>TRAPPIST-1 e</b></td><td><div class='bar'><div class='fill' style='width:74.9%'></div></div></td><td>74.9</td><td><span class='badge'>SIDE QUEST</span></td><td><span class='hab maybe'>MAYBE</span><div class='why'>rocky but cold, an atmosphere could warm it up</div></td><td>0.92</td><td>-27.15</td></tr>
+<tr class='side'><td>4</td><td><b>Kepler-452 b</b></td><td><div class='bar'><div class='fill' style='width:56.9%'></div></div></td><td>56.9</td><td><span class='badge'>SIDE QUEST</span></td><td><span class='hab maybe'>MAYBE</span><div class='why'>rocky but cold, an atmosphere could warm it up</div></td><td>1.63</td><td>-8.15</td></tr>
+<tr class='npc'><td>5</td><td><b>Venus</b></td><td><div class='bar'><div class='fill' style='width:47.5%'></div></div></td><td>47.5</td><td><span class='badge'>NPC</span></td><td><span class='hab no'>NO</span><div class='why'>too hot, water would boil away</div></td><td>0.95</td><td>464</td></tr>
+<tr class='npc'><td>6</td><td><b>Kepler-186 f</b></td><td><div class='bar'><div class='fill' style='width:41.5%'></div></div></td><td>41.5</td><td><span class='badge'>NPC</span></td><td><span class='hab no'>NO</span><div class='why'>too cold, everything would be frozen</div></td><td>1.17</td><td>-85.15</td></tr>
+<tr class='npc'><td>7</td><td><b>Mars</b></td><td><div class='bar'><div class='fill' style='width:37.5%'></div></div></td><td>37.5</td><td><span class='badge'>NPC</span></td><td><span class='hab no'>NO</span><div class='why'>too cold, everything would be frozen</div></td><td>0.53</td><td>-63</td></tr>
+<tr class='npc'><td>8</td><td><b>LHS 1140 b</b></td><td><div class='bar'><div class='fill' style='width:32.4%'></div></div></td><td>32.4</td><td><span class='badge'>NPC</span></td><td><span class='hab maybe'>MAYBE</span><div class='why'>rocky but cold, an atmosphere could warm it up</div></td><td>1.73</td><td>-47.15</td></tr>
+</table>
+</div>
+<p class='foot'>Made by Team Parallax with C++. Scores come from a simplified educational model:
+radius and temperature compared with Earth (15&deg;C). The habitable verdict uses simple rules,
+not real measurements. Real habitability needs much more.</p>
+</div>
+</body>
+</html>
